@@ -829,6 +829,10 @@ body{
 @media(max-width:700px){.app-main{padding:0 16px 50px;background:linear-gradient(180deg,#062746 0,#0a3d68 760px,#f4f8fc 760px)}.app-hero{grid-template-columns:1fr;gap:0;padding:50px 4px 55px;text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.phone-wrap{min-height:470px;margin-top:14px}.phone{transform:scale(.9)}.float-note{right:2px;bottom:31px}.features-section{padding-top:38px}.section-heading h2{font-size:27px}.feature-grid{grid-template-columns:1fr}.feature-card{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:17px}.feature-card h3{align-self:end;margin:0 0 4px}.feature-card p{grid-column:2}.launch-panel{flex-direction:column;align-items:flex-start;padding:22px}.launch-copy h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.answer-option{transition:none}}
 
+.app-offer{display:grid;gap:4px;width:fit-content;max-width:100%;margin-top:20px;padding:11px 15px;border:1px solid rgba(255,218,140,.55);border-radius:10px;background:#fff3d7;color:#34250d;font-size:14px;line-height:1.45}
+.app-offer[hidden]{display:none}
+.app-offer strong{font-size:16px}
+@media(max-width:700px){.app-offer{margin-inline:auto}}
 .price-note{margin:13px 0 0;padding:11px 13px;border-left:3px solid #1597e5;border-radius:0 8px 8px 0;background:#eef7fc;color:#0b3157;font-size:14px}.price-note span{display:block;margin-top:2px;color:#607b95;font-size:12px}
 /* NUEVO DISEÑO · APP COMO PRODUCTO DE ESTUDIO */
 .app-main{min-height:0;padding:0 22px 76px;background:linear-gradient(180deg,#f4f8fc 0%,#f4f8fc 68%,#eaf3fa 100%)}
@@ -916,6 +920,10 @@ body{
       <span class="eyebrow">PRÁCTICA Y SIMULACROS · ANDROID</span>
       <h1 id="app-title">Prepará tu próximo examen<br><span>desde el celular.</span></h1>
       <p>Entrená con ejercicios, repasá los temas técnicos y practicá con simulacros. Cada respuesta incluye una explicación para que entiendas el criterio.</p>
+      <div class="app-offer" data-app-offer>
+        <strong data-app-price>Oferta · US$1 en Google Play</strong>
+        <span>Del <time datetime="2026-12-07">7</time> al <time datetime="2026-12-16">16 de diciembre</time>, inclusive.</span>
+      </div>
       <div class="hero-actions">
         <a class="action-primary" href="https://play.google.com/store/apps/details?id=com.foguista.uruguay" target="_blank" rel="noopener noreferrer">Descargar en Google Play <span aria-hidden="true">↗</span></a>
         <a class="action-secondary" href="#vista-previa">Ver una pregunta ↓</a>
@@ -961,7 +969,7 @@ body{
   </section>
 
   <section class="launch-panel" id="lanzamiento" aria-labelledby="launch-title">
-    <div class="launch-copy"><span class="eyebrow">DISPONIBLE AHORA</span><h2 id="launch-title">Descargá Foguista Uruguay</h2><p>La app ya está disponible para Android. Instalála desde Google Play y estudiá desde tu celular.</p><p class="price-note"><strong>USD 3 · pago único por descarga</strong><span>Sin suscripción.</span></p></div>
+    <div class="launch-copy"><span class="eyebrow">DISPONIBLE AHORA</span><h2 id="launch-title">Descargá Foguista Uruguay</h2><p>La app ya está disponible para Android. Instalála desde Google Play y estudiá desde tu celular.</p><p class="price-note"><strong data-app-price>Oferta · US$1 en Google Play</strong><span data-app-price-detail>Del 7 al 16 de diciembre, inclusive. Pago único.</span></p></div>
     <div class="launch-actions"><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.foguista.uruguay" target="_blank" rel="noopener noreferrer" aria-label="Descargar Foguista Uruguay en Google Play"><span class="play-mark" aria-hidden="true">▶</span><span><small>DESCARGAR EN</small><strong>Google Play</strong></span></a><div class="web-links"><a href="estudio.html">Estudiar ahora</a><a href="comunidad.html">Ir a la comunidad</a></div></div>
   </section>
   <p class="motto">Conocimiento que genera seguridad</p>
@@ -1048,6 +1056,21 @@ body{
 
 <script>
 (() => {
+    const offerDate = new Intl.DateTimeFormat("sv-SE", {
+        timeZone: "America/Montevideo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+    }).format(new Date());
+    const beforeOffer = offerDate < "2026-12-07";
+    const afterOffer = offerDate > "2026-12-16";
+    document.querySelector("[data-app-offer]").hidden = afterOffer;
+    document.querySelectorAll("[data-app-price]").forEach(label => {
+        if (afterOffer) label.textContent = "US$3 · pago único por descarga";
+        else if (beforeOffer) label.textContent = "Próxima oferta · US$1 en Google Play";
+    });
+    if (afterOffer) document.querySelector("[data-app-price-detail]").textContent = "Sin suscripción.";
+
     const options = [...document.querySelectorAll(".answer-option")];
     const feedback = document.getElementById("answerFeedback");
     const retry = document.getElementById("tryAgain");
