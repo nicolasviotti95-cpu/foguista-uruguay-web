@@ -14,7 +14,7 @@
 
 <meta
     name="description"
-    content="Foguista Uruguay App. Disponible para descargar en Google Play."
+    content="Descargá gratis Foguista Uruguay para Android. Conocé la prueba de 10 preguntas, los planes Premium y cómo recuperar tu compra anterior."
 >
 
 <link
@@ -829,11 +829,25 @@ body{
 @media(max-width:700px){.app-main{padding:0 16px 50px;background:linear-gradient(180deg,#062746 0,#0a3d68 760px,#f4f8fc 760px)}.app-hero{grid-template-columns:1fr;gap:0;padding:50px 4px 55px;text-align:center}.hero-copy>p{margin-left:auto;margin-right:auto}.hero-actions{justify-content:center}.phone-wrap{min-height:470px;margin-top:14px}.phone{transform:scale(.9)}.float-note{right:2px;bottom:31px}.features-section{padding-top:38px}.section-heading h2{font-size:27px}.feature-grid{grid-template-columns:1fr}.feature-card{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:17px}.feature-card h3{align-self:end;margin:0 0 4px}.feature-card p{grid-column:2}.launch-panel{flex-direction:column;align-items:flex-start;padding:22px}.launch-copy h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.answer-option{transition:none}}
 
-.app-offer{display:grid;gap:4px;width:fit-content;max-width:100%;margin-top:20px;padding:11px 15px;border:1px solid rgba(255,218,140,.55);border-radius:10px;background:#fff3d7;color:#34250d;font-size:14px;line-height:1.45}
-.app-offer[hidden]{display:none}
-.app-offer strong{font-size:16px}
-@media(max-width:700px){.app-offer{margin-inline:auto}}
-.price-note{margin:13px 0 0;padding:11px 13px;border-left:3px solid #1597e5;border-radius:0 8px 8px 0;background:#eef7fc;color:#0b3157;font-size:14px}.price-note span{display:block;margin-top:2px;color:#607b95;font-size:12px}
+.fu-access{max-width:1140px;margin:24px auto 0;padding:clamp(18px,4vw,40px);border:1px solid #cddfec;border-radius:22px;background:white;color:#0b3157;scroll-margin-top:110px}
+.fu-access h2{font-size:clamp(25px,4vw,34px);line-height:1.15;margin:10px 0}
+.fu-access p,.fu-access li{font-size:16px;line-height:1.6;color:#405f79}
+.fu-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:15px;margin:22px 0 15px}
+.fu-prices div{background:#eef7fc;border-radius:15px;padding:20px;display:grid;gap:7px}
+.fu-prices div:last-child{background:#0b3454;color:white}
+.fu-prices strong{font-size:30px;line-height:1.2;color:inherit}
+.fu-prices span{font-size:15px;font-weight:700}
+.fu-prices small{font-size:14px;color:inherit}
+.fu-access h3{margin:24px 0 8px;padding-top:22px;border-top:1px solid #dce8ef;font-size:22px;scroll-margin-top:100px}
+.fu-access ol{list-style:decimal;padding-left:22px;margin:12px 0}
+.fu-access li{margin-bottom:7px}
+.fu-access a,.hero-copy a.fu-shortcut{color:#09638d;text-decoration:underline;text-underline-offset:4px}
+.hero-copy a.fu-shortcut{display:inline-block;font-weight:700;line-height:1.5;margin-top:15px}
+.fu-access p.fu-terms{font-size:14px}
+
+
+
+
 /* NUEVO DISEÑO · APP COMO PRODUCTO DE ESTUDIO */
 .app-main{min-height:0;padding:0 22px 76px;background:linear-gradient(180deg,#f4f8fc 0%,#f4f8fc 68%,#eaf3fa 100%)}
 .app-hero{max-width:1240px;min-height:625px;margin:0 auto;padding:52px 28px 66px;grid-template-columns:minmax(0,1fr) minmax(390px,1fr);gap:44px;color:#0b3157}
@@ -920,12 +934,12 @@ body{
       <span class="eyebrow">PRÁCTICA Y SIMULACROS · ANDROID</span>
       <h1 id="app-title">Prepará tu próximo examen<br><span>desde el celular.</span></h1>
       <p>Entrená con ejercicios, repasá los temas técnicos y practicá con simulacros. Cada respuesta incluye una explicación para que entiendas el criterio.</p>
-      <div class="app-offer" data-app-offer>
-        <strong data-app-price>Oferta · US$1 en Google Play</strong>
-        <span>Del <time datetime="2026-12-07">7</time> al <time datetime="2026-12-16">16 de diciembre</time>, inclusive.</span>
-      </div>
+      <a class="fu-shortcut" href="#planes">Versión 4.0.5 · 10 preguntas gratis y planes Premium ↓</a>
+
+
+
       <div class="hero-actions">
-        <a class="action-primary" href="https://play.google.com/store/apps/details?id=com.foguista.uruguay" target="_blank" rel="noopener noreferrer">Descargar en Google Play <span aria-hidden="true">↗</span></a>
+        <a class="action-primary" href="https://play.google.com/store/apps/details?id=com.foguista.uruguay" target="_blank" rel="noopener noreferrer">Descargar gratis en Google Play <span aria-hidden="true">↗</span></a>
         <a class="action-secondary" href="#vista-previa">Ver una pregunta ↓</a>
       </div>
       <div class="hero-note"><span aria-hidden="true">●</span> Ejercicios · simulacros · corrección explicada</div>
@@ -955,6 +969,24 @@ body{
     </div>
   </section>
 
+  <section class="fu-access" id="planes" aria-labelledby="fu-precios">
+    <span class="eyebrow">NOVEDADES · VERSIÓN 4.0.5</span>
+    <h2 id="fu-precios">Probá 10 preguntas gratis</h2>
+    <p>Ingresá con Google y recibí una explicación después de cada respuesta. Tenés una sola prueba por cuenta, sin tarjeta. Cuando termines, elegí un plan Premium para seguir practicando.</p>
+    <div class="fu-prices">
+      <div><span>Mensual</span><strong>US$ 1,99</strong><small>por mes</small></div>
+      <div><span>Anual</span><strong>US$ 9,99</strong><small>por año · Ahorrás US$ 13,89 frente a 12 pagos mensuales.</small></div>
+    </div>
+    <p class="fu-terms">Precios para Uruguay. Google Play muestra el importe final antes de confirmar. Ambos planes se renuevan automáticamente hasta que los canceles.</p>
+    <h3 id="compra-anterior">¿Ya pagaste por descargar la app?</h3>
+    <p><strong>Conservás el acceso sin suscribirte.</strong> Si necesitás recuperar tu compra, seguí estos pasos.</p>
+    <ol>
+      <li>Buscá el número de pedido que empieza con <strong>GPA</strong> en el recibo original de Google Play.</li>
+      <li>En la pantalla de inicio de sesión, tocá <strong>«Ya compré la aplicación»</strong> y elegí tu cuenta de Google.</li>
+      <li>Tocá <strong>«Ingresar pedido GPA»</strong> y confirmá la cuenta. El pedido queda vinculado a la primera cuenta que lo valide. No lo compartas.</li>
+    </ol>
+    <p class="fu-terms">Si ya tenés una suscripción, recuperar tu compra anterior no cancela las renovaciones. <a href="https://play.google.com/store/account/subscriptions?package=com.foguista.uruguay&amp;sku=foguista_premium">Administrá tu suscripción en Google Play</a>.</p>
+  </section>
   <section class="features-section" aria-labelledby="features-title">
     <div class="section-heading">
       <span class="eyebrow">PENSADA PARA ACOMPAÑARTE</span>
@@ -964,12 +996,12 @@ body{
     <div class="feature-grid">
       <article class="feature-card"><span class="feature-icon blue" aria-hidden="true">⌕</span><h3>Práctica por temas</h3><p>Repasá generadores, seguridad, tratamiento del agua y otros contenidos técnicos.</p></article>
       <article class="feature-card"><span class="feature-icon cyan" aria-hidden="true">✓</span><h3>Correcciones explicadas</h3><p>Entendé por qué una opción es correcta y qué criterio conviene recordar.</p></article>
-      <article class="feature-card"><span class="feature-icon amber" aria-hidden="true">↗</span><h3>Preparación progresiva</h3><p>Avanzá paso a paso y reforzá los conceptos importantes para el examen.</p></article>
     </div>
-  </section>
+      <article class="feature-card"><span class="feature-icon amber" aria-hidden="true">↗</span><h3>Tu cuenta y tu plan</h3><p>La versión 4.0.5 recuerda tu sesión. Desde Configuración → Mi cuenta podés consultar tu acceso, cambiar de plan o gestionar la cancelación en Google Play.</p></article>
 
+  </section>
   <section class="launch-panel" id="lanzamiento" aria-labelledby="launch-title">
-    <div class="launch-copy"><span class="eyebrow">DISPONIBLE AHORA</span><h2 id="launch-title">Descargá Foguista Uruguay</h2><p>La app ya está disponible para Android. Instalála desde Google Play y estudiá desde tu celular.</p><p class="price-note"><strong data-app-price>Oferta · US$1 en Google Play</strong><span data-app-price-detail>Del 7 al 16 de diciembre, inclusive. Pago único.</span></p></div>
+    <div class="launch-copy"><span class="eyebrow">ANDROID · DESCARGA GRATUITA</span><h2 id="launch-title">Descargá Foguista Uruguay</h2><p>Instalá la app desde Google Play y practicá desde tu celular.</p></div>
     <div class="launch-actions"><a class="store-badge" href="https://play.google.com/store/apps/details?id=com.foguista.uruguay" target="_blank" rel="noopener noreferrer" aria-label="Descargar Foguista Uruguay en Google Play"><span class="play-mark" aria-hidden="true">▶</span><span><small>DESCARGAR EN</small><strong>Google Play</strong></span></a><div class="web-links"><a href="estudio.html">Estudiar ahora</a><a href="comunidad.html">Ir a la comunidad</a></div></div>
   </section>
   <p class="motto">Conocimiento que genera seguridad</p>
@@ -1056,21 +1088,6 @@ body{
 
 <script>
 (() => {
-    const offerDate = new Intl.DateTimeFormat("sv-SE", {
-        timeZone: "America/Montevideo",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit"
-    }).format(new Date());
-    const beforeOffer = offerDate < "2026-12-07";
-    const afterOffer = offerDate > "2026-12-16";
-    document.querySelector("[data-app-offer]").hidden = afterOffer;
-    document.querySelectorAll("[data-app-price]").forEach(label => {
-        if (afterOffer) label.textContent = "US$3 · pago único por descarga";
-        else if (beforeOffer) label.textContent = "Próxima oferta · US$1 en Google Play";
-    });
-    if (afterOffer) document.querySelector("[data-app-price-detail]").textContent = "Sin suscripción.";
-
     const options = [...document.querySelectorAll(".answer-option")];
     const feedback = document.getElementById("answerFeedback");
     const retry = document.getElementById("tryAgain");
